@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#244c3c">
+  <meta name="description" content="PROJECT 75: entrenament, alimentació i seguiment personal.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>PROJECT 75</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PROJECT 75 inici">
+        <span class="brand-mark">75</span>
+        <span><b>PROJECT <em>75.</em></b><small>PERSONAL FITNESS SYSTEM</small></span>
+      </a>
+      <div class="header-date" id="headerDate"></div>
+    </header>
+
+    <nav class="tabs" aria-label="Navegació principal">
+      <button class="tab active" data-tab="today">Avui</button>
+      <button class="tab" data-tab="training">Entrenament</button>
+      <button class="tab" data-tab="food">Alimentació</button>
+      <button class="tab" data-tab="progress">Evolució</button>
+      <button class="tab" data-tab="habits">Hàbits</button>
+      <button class="tab" data-tab="settings">Dades</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="view-today">
+        <div class="hero card">
+          <div class="hero-copy">
+            <span class="eyebrow">EL TEU OBJECTIU</span>
+            <h1>Un dia més<br>cap als <span>75 kg.</span></h1>
+            <p>Constància abans que perfecció.</p>
+          </div>
+          <div class="hero-weight">
+            <span>Pes actual</span><strong id="heroWeight">85,0</strong><small>kg</small>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat card"><span>Objectiu</span><strong>75 kg</strong><small>−10 kg</small></article>
+          <article class="stat card"><span>Aigua avui</span><strong id="todayWaterStat">0,0 L</strong><small>referència 2,5 L</small></article>
+          <article class="stat card"><span>Entrenaments</span><strong id="weekTrainingStat">0/3</strong><small>aquesta setmana</small></article>
+        </div>
+        <div class="card section-card">
+          <div class="section-heading"><div><span class="eyebrow">PLANIFICACIÓ</span><h2>El teu dia</h2></div><span class="pill" id="todayType">AVUI</span></div>
+          <p class="muted" id="todayDescription"></p>
+          <div id="todayChecklist" class="check-list"></div>
+          <div class="progress-meta"><span>Progrés diari</span><b id="todayPercent">0%</b></div>
+          <div class="progress-track"><span id="todayProgress"></span></div>
+        </div>
+        <div class="card section-card">
+          <div class="section-heading"><div><span class="eyebrow">NUTRICIÓ</span><h2>Menú d'avui</h2></div><button class="text-button" data-open="food">Veure menú →</button></div>
+          <div id="todayMenu" class="meal-preview"></div>
+        </div>
+        <p class="note">Els objectius són orientatius. Si tens gana, fatiga persistent o baixada de rendiment, ajusta les racions i la càrrega d'entrenament.</p>
+      </section>
+
+      <section class="view" id="view-training">
+        <div class="page-heading"><span class="eyebrow">MOVIMENT I FORÇA</span><h1>Entrenament</h1><p>3 sessions principals i un dia opcional. Adaptat a les teves manuelles de 5 kg i l'esterilla.</p></div>
+        <div class="day-picker" id="trainingDays"></div>
+        <div class="card section-card">
+          <div class="section-heading"><div><span class="eyebrow" id="trainingDuration">65 MIN</span><h2 id="trainingTitle">Força A</h2></div><span class="pill green" id="trainingType">FORÇA</span></div>
+          <p class="muted" id="trainingDescription"></p>
+          <div id="exerciseList" class="exercise-list"></div>
+          <div class="progress-meta"><span>Exercicis completats</span><b id="exerciseProgressLabel">0/0</b></div>
+          <div class="progress-track"><span id="exerciseProgress"></span></div>
+          <button class="button button-primary full" id="completeTraining">Marcar sessió com a completada</button>
+        </div>
+        <div class="card section-card">
+          <h2>Registrar una cursa</h2>
+          <p class="muted">Anota la distància i el temps quan surtis a córrer.</p>
+          <form id="runForm" class="form-grid">
+            <label>Distància (km)<input name="km" type="number" step="0.1" min="0.1" placeholder="5" required></label>
+            <label>Temps (minuts)<input name="minutes" type="number" step="1" min="1" placeholder="32" required></label>
+            <button class="button button-primary full" type="submit">Guardar cursa</button>
+          </form>
+          <div id="runHistory" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-food">
+        <div class="page-heading"><span class="eyebrow">ALIMENTACIÓ PLANIFICADA</span><h1>Menú setmanal</h1><p>Racions orientatives, amb aliments habituals i opcions fàcils de preparar.</p></div>
+        <div class="card nutrition-target">
+          <div><span class="eyebrow">REFERÈNCIA INICIAL</span><strong>2.200 <small>kcal/dia</small></strong><p>No és una prescripció: revisarem el pes mitjà, la gana i l'energia al cap de 2–3 setmanes.</p></div>
+          <div class="target-protein"><strong>130 g</strong><span>proteïna orientativa</span></div>
+        </div>
+        <div class="food-day-select" id="foodDays"></div>
+        <div class="card section-card">
+          <div class="section-heading"><div><span class="eyebrow">PLA DEL DIA</span><h2 id="foodDayTitle">Dilluns</h2></div><span class="pill" id="foodTotal">— kcal</span></div>
+          <div id="foodMeals"></div>
+          <div class="nutrition-footnote">Calories i proteïnes aproximades; varien segons marques, preparació i quantitats. Arròs i pasta indicats en pes en cru; llegums en pes cuit.</div>
+        </div>
+        <div class="card section-card">
+          <h2>Afegir aliment o àpat extra</h2>
+          <form id="foodLogForm" class="form-grid">
+            <label>Aliment / àpat<input name="name" placeholder="Ex. poma, cafè amb llet..." required></label>
+            <label>Calories estimades<input name="calories" type="number" min="0" placeholder="80" required></label>
+            <button class="button button-primary full" type="submit">Afegir al registre d'avui</button>
+          </form>
+          <div id="foodLogList" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-heading"><span class="eyebrow">DADES I RESULTATS</span><h1>Evolució</h1><p>Valora la tendència, no les fluctuacions d'un sol dia.</p></div>
+        <div class="card section-card">
+          <h2>Registrar pes i cintura</h2>
+          <form id="weightForm" class="form-grid two">
+            <label>Pes (kg)<input name="weight" type="number" step="0.1" min="40" max="250" placeholder="85" required></label>
+            <label>Cintura (cm)<input name="waist" type="number" step="0.1" min="30" max="200" placeholder="Opcional"></label>
+            <button class="button button-primary full" type="submit">Guardar mesura</button>
+          </form>
+        </div>
+        <div class="stats-grid">
+          <article class="stat card"><span>Pes més recent</span><strong id="latestWeight">85 kg</strong><small>registre més recent</small></article>
+          <article class="stat card"><span>Canvi des de l'inici</span><strong id="weightChange">0 kg</strong><small>respecte al primer registre</small></article>
+        </div>
+        <div class="card section-card"><h2>Historial de pes</h2><div id="weightChart" class="chart"></div><div id="weightHistory" class="history-list"></div></div>
+        <div class="card section-card">
+          <h2>Rendiment i recuperació</h2>
+          <form id="wellbeingForm" class="form-grid two">
+            <label>Hores de son<input name="sleep" type="number" step="0.5" min="0" max="24" placeholder="8"></label>
+            <label>Passos<input name="steps" type="number" min="0" placeholder="8000"></label>
+            <label>Energia (1–5)<select name="energy"><option value="">No indicar</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>Notes<input name="notes" placeholder="Com t'has trobat?"></label>
+            <button class="button button-primary full" type="submit">Guardar registre</button>
+          </form>
+          <div id="wellbeingHistory" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-habits">
+        <div class="page-heading"><span class="eyebrow">CONSTÀNCIA DIÀRIA</span><h1>Els teus hàbits</h1><p>Marca el que has fet avui. No cal que tots els dies siguin perfectes.</p></div>
+        <div class="card section-card"><div class="section-heading"><h2>Checklist diari</h2><span class="pill" id="habitScore">0/5</span></div><div id="habitChecklist" class="check-list"></div></div>
+        <div class="card section-card">
+          <div class="section-heading"><h2>Hidratació</h2><strong id="waterAmount" class="water-number">0,0 L</strong></div>
+          <p class="muted">Objectiu de referència: 2,5 L. Ajusta segons calor, activitat i set.</p>
+          <div class="progress-track"><span id="waterProgress"></span></div>
+          <div class="water-buttons"><button class="button" data-water="150">+150 ml</button><button class="button" data-water="250">+250 ml</button><button class="button" data-water="330">+330 ml</button><button class="button" data-water="500">+500 ml</button></div>
+          <button class="text-button danger" id="resetWater">Reiniciar aigua d'avui</button>
+        </div>
+        <div class="card section-card"><h2>Resum dels últims 7 dies</h2><div id="weeklySummary" class="weekly-summary"></div></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><span class="eyebrow">CONTROL DE LA INFORMACIÓ</span><h1>Les meves dades</h1><p>Les dades es guarden localment en aquest navegador. No cal crear cap compte.</p></div>
+        <div class="card section-card">
+          <h2>Còpia de seguretat</h2><p class="muted">Exporta un fitxer JSON per guardar una còpia o importar-la en un altre dispositiu. La importació substitueix les dades actuals.</p>
+          <div class="button-stack"><button class="button button-primary" id="exportData">Descarregar còpia de seguretat</button><label class="button file-button">Importar còpia JSON<input id="importData" type="file" accept="application/json,.json"></label></div>
+        </div>
+        <div class="card section-card">
+          <h2>Configuració inicial</h2>
+          <form id="profileForm" class="form-grid two">
+            <label>Pes inicial (kg)<input name="startWeight" type="number" step="0.1" min="40" max="250"></label>
+            <label>Objectiu (kg)<input name="targetWeight" type="number" step="0.1" min="40" max="250"></label>
+            <label>Alçada (cm)<input name="height" type="number" min="100" max="230"></label>
+            <label>Calories de referència<input name="calorieTarget" type="number" min="1000" max="5000"></label>
+            <button class="button button-primary full" type="submit">Guardar configuració</button>
+          </form>
+        </div>
+        <div class="card section-card danger-zone"><h2>Reiniciar l'aplicació</h2><p class="muted">Esborrarà tots els registres locals d'aquest navegador. Exporta primer una còpia si vols conservar-los.</p><button class="button button-danger" id="clearData">Esborrar totes les dades</button></div>
+        <p class="privacy-note">Privacitat: aquesta versió no envia les teves dades a cap servidor. Si esborres les dades del navegador, pots perdre els registres; fes còpies de seguretat periòdiques.</p>
+      </section>
+    </main>
+    <footer>PROJECT 75 <span>·</span> FET PER A TU, PAS A PAS.</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
